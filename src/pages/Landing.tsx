@@ -346,6 +346,9 @@ const Landing = () => {
                <p className="text-white/40 text-sm mb-8">Ideal pra testar sem compromisso.</p>
                
                <div className="mb-8">
+                 <div className="text-white/40 text-sm font-semibold line-through mb-1">
+                   De R$ 295,80/mês
+                 </div>
                  <div className="flex items-baseline gap-1">
                     <span className="text-lg font-bold text-white/60">R$</span>
                     <span className="text-[3.5rem] font-display font-black text-white leading-none tracking-tighter">
@@ -383,6 +386,9 @@ const Landing = () => {
                <p className="text-white/40 text-sm mb-8">Pague uma vez. Use para sempre, sem mensalidade.</p>
                
                <div className="mb-8">
+                 <div className="text-white/40 text-sm font-semibold line-through mb-1">
+                   De R$ 495,80
+                 </div>
                  <div className="flex items-baseline gap-1">
                     <span className="text-lg font-bold text-white/60">R$</span>
                     <span className="text-[4rem] font-display font-black text-white leading-none tracking-tighter">

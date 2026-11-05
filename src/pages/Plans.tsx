@@ -244,6 +244,9 @@ export default function Plans() {
                   </div>
                 </div>
 
+                <div className="text-muted-foreground text-xs font-semibold line-through mb-1">
+                  De R$ 295,80/mês
+                </div>
                 <div className="flex items-baseline gap-1">
                   <span className="text-sm font-bold align-top">R$</span>
                   <span className="text-5xl font-bold">147,90</span>
@@ -289,6 +292,9 @@ export default function Plans() {
                   </div>
                 </div>
 
+                <div className="text-muted-foreground text-xs font-semibold line-through mb-1">
+                  De R$ 495,80 à vista
+                </div>
                 <div className="flex items-baseline gap-1">
                   <span className="text-sm font-bold align-top">12x de R$</span>
                   <span className="text-6xl font-black">29,58</span>
