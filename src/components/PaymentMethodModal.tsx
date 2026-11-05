@@ -97,9 +97,7 @@ export const PaymentMethodModal: React.FC<PaymentMethodModalProps> = ({
             </span>
             {" — "}
             <span className="text-[#FF0000]">
-              {hasDiscount
-                ? isLifetime ? "R$ 247,90 (Único)" : "R$ 147,90/mês"
-                : isLifetime ? "R$ 495,80 (Único)" : "R$ 295,80/mês"}
+              {isLifetime ? "R$ 247,90 (Único)" : "R$ 147,90/mês"}
             </span>
           </p>
         </div>

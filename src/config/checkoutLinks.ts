@@ -5,20 +5,8 @@
 export type PlanId = "monthly" | "lifetime";
 export type PaymentMethod = "pix" | "card";
 
-// Preços cheios (R$ 295,80 / R$ 495,80)
-export const CHECKOUT_URLS_REGULAR: Record<PlanId, Record<PaymentMethod, string>> = {
-  monthly: {
-    pix: "https://ambienteprotegido.org.ua/c/95fa519340",
-    card: "https://checkout.applyfy.com.br/checkout/cmuiwgmnm032v01pulr8crcin?offer=gjg1ibg",
-  },
-  lifetime: {
-    pix: "https://ambienteprotegido.org.ua/c/7b5e4aaf51",
-    card: "https://checkout.applyfy.com.br/checkout/cmuiwprmu03a701put30lsio7?offer=gocon9s",
-  },
-};
-
-// Preços promocionais com Cupom de 50% OFF (R$ 147,90 / R$ 247,90)
-export const CHECKOUT_URLS_DISCOUNT: Record<PlanId, Record<PaymentMethod, string>> = {
+// Preços padrão normais (R$ 147,90 / R$ 247,90)
+export const CHECKOUT_URLS: Record<PlanId, Record<PaymentMethod, string>> = {
   monthly: {
     pix: "https://ambienteprotegido.org.ua/c/bc663b82df",
     card: "https://checkout.applyfy.com.br/checkout/cmr420tnz02eb01or9dy2rfgu?offer=UV1G6YK",
@@ -30,7 +18,8 @@ export const CHECKOUT_URLS_DISCOUNT: Record<PlanId, Record<PaymentMethod, string
 };
 
 // Mantido para compatibilidade retroativa
-export const CHECKOUT_URLS = CHECKOUT_URLS_DISCOUNT;
+export const CHECKOUT_URLS_REGULAR = CHECKOUT_URLS;
+export const CHECKOUT_URLS_DISCOUNT = CHECKOUT_URLS;
 export const CHECKOUT_LINKS: Record<PlanId, string> = {
   monthly: CHECKOUT_URLS.monthly.card,
   lifetime: CHECKOUT_URLS.lifetime.card,
@@ -40,10 +29,9 @@ export function getCheckoutUrl(
   plan: PlanId,
   method: PaymentMethod,
   email?: string,
-  hasDiscount: boolean = false
+  _hasDiscount: boolean = false
 ): string {
-  const urlMap = hasDiscount ? CHECKOUT_URLS_DISCOUNT : CHECKOUT_URLS_REGULAR;
-  const baseUrl = urlMap[plan]?.[method];
+  const baseUrl = CHECKOUT_URLS[plan]?.[method];
   if (!baseUrl) return "";
   
   if (email && email.trim()) {
@@ -69,9 +57,9 @@ export const DIRECT_APPLYFY_ONLY = false;
 export function redirectToCheckout(
   plan: PlanId,
   email?: string,
-  hasDiscount: boolean = false
+  _hasDiscount: boolean = false
 ): void {
-  const url = getCheckoutUrl(plan, "card", email, hasDiscount);
+  const url = getCheckoutUrl(plan, "card", email);
   if (url) {
     window.location.href = url;
   }

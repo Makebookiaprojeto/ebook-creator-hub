@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { 
   Check, ArrowRight, ShieldCheck, 
   FileText, LayoutTemplate, Video, TrendingUp,
-  Plus, Zap, Tag
+  Plus, Zap
 } from "lucide-react";
 import { PlanId, DIRECT_APPLYFY_ONLY, redirectToCheckout } from "@/config/checkoutLinks";
 import { PaymentMethodModal } from "@/components/PaymentMethodModal";
@@ -37,29 +37,10 @@ const Landing = () => {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const [modalPlan, setModalPlan] = useState<PlanId | null>(null);
-  const [couponCode, setCouponCode] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState(false);
-  const [couponError, setCouponError] = useState("");
-
-  const handleApplyCoupon = () => {
-    const clean = couponCode.trim().toUpperCase();
-    if (!clean) {
-      setCouponError("Por favor, digite um cupom.");
-      return;
-    }
-    if (clean === "VIP50") {
-      setAppliedCoupon(true);
-      setCouponError("");
-      toast.success("Cupom VIP50 aplicado com sucesso! 50% de desconto ativado.");
-    } else {
-      setCouponError("Cupom inválido ou expirado.");
-      toast.error("Cupom inválido ou expirado.");
-    }
-  };
 
   const handleBuyPlan = (plan: PlanId) => {
     if (DIRECT_APPLYFY_ONLY) {
-      redirectToCheckout(plan, user?.email, appliedCoupon);
+      redirectToCheckout(plan, user?.email);
     } else {
       setModalPlan(plan);
     }
@@ -356,72 +337,19 @@ const Landing = () => {
              <p className="text-white/60 text-lg">Pagamento seguro via PIX ou cartão. 7 dias de garantia em qualquer plano — sem risco.</p>
           </div>
 
-          {/* CAMPO DE CUPOM ACIMA DOS CARDS */}
-          <div className="max-w-[460px] mx-auto mb-12">
-            <div className="relative flex items-center bg-[#0a0a0a] border border-white/15 focus-within:border-[#FF0000] rounded-2xl p-1.5 shadow-[0_0_25px_rgba(0,0,0,0.6)] transition-all">
-              <div className="pl-3 pr-2 text-white/40">
-                <Tag className="w-4 h-4 text-[#FF0000]" />
-              </div>
-              <input
-                type="text"
-                value={couponCode}
-                onChange={(e) => {
-                  setCouponCode(e.target.value);
-                  if (couponError) setCouponError("");
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleApplyCoupon();
-                }}
-                placeholder="Digite seu cupom de desconto"
-                className="flex-1 bg-transparent border-none text-white placeholder-white/40 text-sm focus:outline-none uppercase font-semibold tracking-wider"
-              />
-              <Button
-                type="button"
-                onClick={handleApplyCoupon}
-                className="h-10 px-5 rounded-xl font-bold text-xs bg-[#FF0000] hover:bg-[#CC0000] text-white transition-all shadow-md active:scale-95"
-              >
-                {appliedCoupon ? "Aplicado" : "Aplicar"}
-              </Button>
-            </div>
-
-            {/* Feedback Visual do Cupom */}
-            {appliedCoupon && (
-              <div className="mt-3 flex items-center justify-center gap-2 text-xs font-bold text-white bg-black border border-[#FF0000] py-2 px-4 rounded-xl shadow-[0_0_20px_rgba(255,0,0,0.25)] animate-in fade-in slide-in-from-top-1">
-                <span className="bg-[#FF0000] text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">50% OFF</span>
-                <span>Cupom VIP50 aplicado com sucesso!</span>
-              </div>
-            )}
-
-            {couponError && (
-              <div className="mt-2 text-center text-xs font-medium text-[#FF0000] animate-in fade-in">
-                {couponError}
-              </div>
-            )}
-          </div>
-
           <div className="max-w-[900px] mx-auto grid md:grid-cols-2 gap-6 items-stretch">
             {/* PLANO MENSAL */}
             <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 flex flex-col relative">
                <div className="flex items-center justify-between mb-2">
                  <h3 className="text-2xl font-bold text-white">Mensal</h3>
-                 {appliedCoupon && (
-                   <span className="bg-[#FF0000] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                     50% OFF
-                   </span>
-                 )}
                </div>
                <p className="text-white/40 text-sm mb-8">Ideal pra testar sem compromisso.</p>
                
                <div className="mb-8">
-                 {appliedCoupon && (
-                   <div className="text-white/40 text-sm font-semibold line-through mb-1">
-                     De R$ 295,80/mês
-                   </div>
-                 )}
                  <div className="flex items-baseline gap-1">
                     <span className="text-lg font-bold text-white/60">R$</span>
                     <span className="text-[3.5rem] font-display font-black text-white leading-none tracking-tighter">
-                      {appliedCoupon ? "147,90" : "295,80"}
+                      147,90
                     </span>
                     <span className="text-white/40 text-sm ml-1">/mês</span>
                  </div>
@@ -451,30 +379,18 @@ const Landing = () => {
                
                <div className="flex items-center justify-between mb-2 mt-2">
                  <h3 className="text-2xl font-bold text-[#FF0000]">Vitalício</h3>
-                 {appliedCoupon && (
-                   <span className="bg-[#FF0000] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                     50% OFF
-                   </span>
-                 )}
                </div>
                <p className="text-white/40 text-sm mb-8">Pague uma vez. Use para sempre, sem mensalidade.</p>
                
                <div className="mb-8">
-                 {appliedCoupon && (
-                   <div className="text-white/40 text-sm font-semibold line-through mb-1">
-                     De R$ 495,80
-                   </div>
-                 )}
                  <div className="flex items-baseline gap-1">
                     <span className="text-lg font-bold text-white/60">R$</span>
                     <span className="text-[4rem] font-display font-black text-white leading-none tracking-tighter">
-                      {appliedCoupon ? "247,90" : "495,80"}
+                      247,90
                     </span>
                  </div>
                  <div className="text-white/40 text-xs mt-2">
-                   {appliedCoupon 
-                     ? "pagamento único · menos de 2 meses do plano mensal" 
-                     : "pagamento único · acesso vitalício para sempre"}
+                   pagamento único · menos de 2 meses do plano mensal
                  </div>
                </div>
                
@@ -606,7 +522,6 @@ const Landing = () => {
           onClose={() => setModalPlan(null)}
           planId={modalPlan || "monthly"}
           userEmail={user?.email}
-          hasDiscount={appliedCoupon}
         />
       )}
     </div>

@@ -8,7 +8,7 @@ import { SupportView } from "@/components/views/SupportView";
 import { ProfileView } from "@/components/views/ProfileView";
 import { SearchView } from "@/components/views/SearchView";
 import { IntegrationsView } from "@/components/views/IntegrationsView";
-import { LayoutDashboard, Library, Plus, LifeBuoy, User, LogOut, Sliders, Search, Plug, Ticket, Copy, Check, Zap, Sparkles } from "lucide-react";
+import { LayoutDashboard, Library, Plus, LifeBuoy, User, LogOut, Sliders, Search, Plug, Zap, Sparkles } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import saasLogo from "@/assets/saas-logo.jpg";
@@ -30,15 +30,6 @@ const Index = () => {
   const [testModalOpen, setTestModalOpen] = useState(false);
   const [testNiche, setTestNiche] = useState("");
   const [testPrice, setTestPrice] = useState("");
-  const [referralModalOpen, setReferralModalOpen] = useState(false);
-  const [couponCopied, setCouponCopied] = useState(false);
-
-  const handleCopyCoupon = () => {
-    navigator.clipboard.writeText("VIP50");
-    setCouponCopied(true);
-    toast.success("Cupom VIP50 copiado com sucesso!");
-    setTimeout(() => setCouponCopied(false), 2000);
-  };
 
   const handleOpenTestModal = () => {
     const config = getTestSaleConfig();
@@ -133,13 +124,6 @@ const Index = () => {
             <button onClick={() => setView("integrations")} className={`flex flex-col items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full transition-all ${view === "integrations" ? "text-[#FF0000] bg-red-50 dark:bg-red-950/30" : "text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"}`} title="Integrações">
               <Plug className="h-4 w-4" />
             </button>
-            <button
-              onClick={() => setReferralModalOpen(true)}
-              className="flex flex-col items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full transition-all text-gray-500 dark:text-gray-400 hover:text-[#FF0000] dark:hover:text-[#FF0000] hover:bg-gray-100 dark:hover:bg-white/5"
-              title="CUPONS"
-            >
-              <Ticket className="h-4 w-4" />
-            </button>
             <button onClick={() => setView("support")} className={`flex flex-col items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full transition-all ${view === "support" ? "text-[#FF0000] bg-red-50 dark:bg-red-950/30" : "text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"}`} title="Suporte">
               <LifeBuoy className="h-4 w-4" />
             </button>
@@ -157,93 +141,6 @@ const Index = () => {
           </button>
         </div>
       )}
-
-      {/* MODAL INDIQUE AMIGOS / CUPONS */}
-      <Dialog open={referralModalOpen} onOpenChange={setReferralModalOpen}>
-        <DialogContent className="sm:max-w-[440px] bg-[#0a0a0a] border border-white/10 text-white rounded-3xl p-6 sm:p-7 shadow-[0_0_60px_rgba(255,0,0,0.18)] overflow-hidden">
-          {/* Subtle Top Red Ambient Glow */}
-          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-32 bg-[#FF0000]/20 rounded-full blur-3xl pointer-events-none" />
-
-          {/* Header */}
-          <div className="relative text-center pt-2 sm:pt-3 mb-6">
-            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FF0000]/10 border border-[#FF0000]/25 text-[#FF0000] text-[11px] font-bold tracking-wider uppercase mb-6">
-              Indicação Exclusiva
-            </div>
-            <DialogTitle className="text-2xl font-black text-white tracking-tight uppercase">
-              INDIQUE AMIGOS
-            </DialogTitle>
-            <p className="text-xs sm:text-sm text-white/60 mt-2 max-w-xs mx-auto leading-relaxed">
-              Você possui <span className="text-[#FF0000] font-bold">5 cupons</span> de indicação de <span className="text-white font-bold">50% OFF</span> disponíveis para compartilhar com seus amigos!
-            </p>
-          </div>
-
-          {/* Code Box with Quick Click-to-Copy (without enclosing gray border/field) */}
-          <div 
-            onClick={handleCopyCoupon}
-            className="group cursor-pointer flex items-center justify-between px-2 py-2 mb-4 transition-all duration-200"
-            title="Clique para copiar"
-          >
-            <div className="flex flex-col text-left">
-              <span className="text-[10px] text-white/40 uppercase tracking-widest font-medium">Código do Cupom</span>
-              <span className="font-mono text-2xl sm:text-3xl font-black tracking-widest text-white group-hover:text-[#FF0000] transition-colors">
-                VIP50
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/70 group-hover:bg-[#FF0000]/10 group-hover:border-[#FF0000]/30 group-hover:text-white transition-all">
-              {couponCopied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">Copiado</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Copiar</span>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Scarcity / Counter Banner */}
-          <div className="relative flex items-center justify-between bg-black/60 border border-white/10 rounded-xl px-4 py-2.5 mb-6">
-            <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF0000] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF0000]"></span>
-              </span>
-              <span className="text-xs font-semibold text-white/90">
-                CUPOM <span className="text-[#FF0000] font-bold">50% OFF</span>
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-[#FF0000]/15 border border-[#FF0000]/30 px-2.5 py-0.5 rounded-full">
-              <span className="text-[11px] font-extrabold text-[#FF0000] uppercase tracking-wider">
-                5 disponíveis
-              </span>
-            </div>
-          </div>
-
-          {/* Action Button */}
-          <Button
-            type="button"
-            onClick={handleCopyCoupon}
-            className={`w-full h-12 rounded-xl font-extrabold text-sm tracking-wide transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.99] ${
-              couponCopied
-                ? "bg-white text-black hover:bg-neutral-200 shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-                : "bg-[#FF0000] hover:bg-[#E00000] text-white shadow-[0_0_25px_rgba(255,0,0,0.35)] hover:shadow-[0_0_35px_rgba(255,0,0,0.5)]"
-            }`}
-          >
-            {couponCopied ? (
-              <>
-                <Check className="w-4 h-4 text-black stroke-[3]" /> Cupom VIP50 Copiado!
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4 stroke-[2.5]" /> Copiar Cupom
-              </>
-            )}
-          </Button>
-        </DialogContent>
-      </Dialog>
 
       {isAdmin && (
         <Dialog open={testModalOpen} onOpenChange={setTestModalOpen}>
